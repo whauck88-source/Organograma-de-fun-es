@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organograma Hauck.CO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* Nível 1 - Direção */
+        .level-1 {
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .card-will {
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Nível 2 - Operações */
+        .level-2 {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            width: 100%;
+            position: relative;
+        }
+
+        .connector {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, #475569, transparent);
+            margin: 0 auto;
+        }
+
+        .horizontal-line {
+            width: 80%;
+            height: 2px;
+            background: #475569;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .card {
+            width: 280px;
+            padding: 25px;
+            border-radius: 20px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .card-biel {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.3);
+            animation-delay: 0.3s;
+        }
+
+        .card-junior {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.3);
+            animation-delay: 0.4s;
+        }
+
+        .card-iury {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            box-shadow: 0 15px 35px rgba(245, 158, 11, 0.3);
+            animation-delay: 0.5s;
+        }
+
+        .card-daffeny {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            box-shadow: 0 15px 35px rgba(236, 72, 153, 0.3);
+            animation-delay: 0.6s;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 12px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: inherit;
+        }
+
+        .card-will .avatar { color: #6366f1; }
+        .card-biel .avatar { color: #10b981; }
+        .card-junior .avatar { color: #3b82f6; }
+        .card-iury .avatar { color: #f59e0b; }
+        .card-daffeny .avatar { color: #ec4899; }
+
+        .name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .role {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .tasks {
+            list-style: none;
+        }
+
+        .tasks li {
+            padding: 6px 0;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: start;
+            gap: 8px;
+            line-height: 1.4;
+        }
+
+        .tasks li::before {
+            content: "›";
+            font-weight: bold;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        /* Áreas de atuação */
+        .areas {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .area-tag {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: fadeIn 1s ease 0.8s both;
+        }
+
+        .area-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            border: 3px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .area-anubis { background: #10b981; }
+        .area-apps { background: #3b82f6; }
+        .area-casa { background: #f59e0b; }
+        .area-fin { background: #ec4899; }
+
+        .area-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        /* Conexões visuais */
+        .connections {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .pulse-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            margin-left: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Responsivo */
+        @media (max-width: 1200px) {
+            .level-2 {
+                gap: 20px;
+            }
+            .card {
+                width: 260px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .card {
+                width: 100%;
+                max-width: 350px;
+            }
+            .areas {
+                gap: 20px;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #64748b;
+            font-style: italic;
+            animation: fadeIn 1s ease 1s both;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>◆ HAUCK.CO ◆</h1>
+            <p>Organograma de Funções • Piloto 5 Dias</p>
+        </div>
+
+        <div class="org-chart">
+            <!-- Nível 1: Direção -->
+            <div class="level-1">
+                <div class="card card-will">
+                    <div class="card-header">
+                        <div class="avatar">W</div>
+                        <div>
+                            <div class="name">WILL</div>
+                            <div class="role">Direção Geral & Estratégia</div>
+                        </div>
+                    </div>
+                    <ul class="tasks">
+                        <li>Decisões macro e prioridades</li>
+                        <li>Financeiro/fornecedores/embalagens</li>
+                        <li>Desenvolvimento geral</li>
+                        <li>Supervisão Anubis (último caso)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="connector"></div>
+            <div class="horizontal-line"></div>
+            <div style="height: 20px;"></div>
+
+            <!-- Nível 2: Operações -->
+            <div class="level-2">
+                <div class="card card-biel">
+                    <div class="card-header">
+                        <div class="avatar">B</div>
+                        <div>
+                            <div class="name">BIEL</div>
+                            <div class="role">Operações Anubis & Casa</div>
+                        </div>
+                    </div>
+                    <ul class="tasks">
+                        <li>Atendimento Anubis</li>
+                        <li>Montagem e envio de pedidos</li>
+                        <li>Lavar louça/cozinha</li>
+                        <li>Alimentar cães 2x ao dia</li>
+                    </ul>
+                </div>
+
+                <div class="card card-junior">
+                    <div class="card-header">
+                        <div class="avatar">J</div>
+                        <div>
+                            <div class="name">JUNIOR</div>
+                            <div class="role">Desenvolvimento & Apps</div>
+                        </div>
+                    </div>
+                    <ul class="tasks">
+                        <li>Apps com Claude/Perplexity</li>
+                        <li>Projeto Telegram (1h/dia)</li>
+                        <li>Apoio Anubis em picos</li>
+                        <li>Bloco de casa quando necessário</li>
+                    </ul>
+                </div>
+
+                <div class="card card-iury">
+                    <div class="card-header">
+                        <div class="avatar">I</div>
+                        <div>
+                            <div class="name">IURY</div>
+                            <div class="role">Manutenção & Projetos</div>
+                        </div>
+                    </div>
+                    <ul class="tasks">
+                        <li>Foco em próprios programas</li>
+                        <li>Tirar lixo diariamente</li>
+                        <li>Banheiro/área externa</li>
+                        <li>Apoio Anubis eventual</li>
+                    </ul>
+                </div>
+
+                <div class="card card-daffeny">
+                    <div class="card-header">
+                        <div class="avatar">D</div>
+                        <div>
+                            <div class="name">DAFFENY</div>
+                            <div class="role">Financeiro <span class="pulse-indicator"></span></div>
+                        </div>
+                    </div>
+                    <ul class="tasks">
+                        <li>Organização financeira inicial</li>
+                        <li>Contas a pagar prioritárias</li>
+                        <li>Mapeamento da estrutura</li>
+                        <li>Entrada gradual (onboarding)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Áreas de Atuação -->
+        <div class="areas">
+            <div class="area-tag">
+                <div class="area-circle area-anubis">A</div>
+                <div class="area-label">ANUBIS<br><small>E-commerce</small></div>
+            </div>
+            <div class="area-tag">
+                <div class="area-circle area-apps">T</div>
+                <div class="area-label">APPS<br><small>Desenvolvimento</small></div>
+            </div>
+            <div class="area-tag">
+                <div class="area-circle area-casa">C</div>
+                <div class="area-label">CASA<br><small>Manutenção</small></div>
+            </div>
+            <div class="area-tag">
+                <div class="area-circle area-fin">F</div>
+                <div class="area-label">FINANCEIRO<br><small>Contas</small></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Hauck.OS • Sistema de Execução • Score: 45% Tarefa Principal | 25% Rotina | 20% Meta | 10% Atualização
+        </div>
+    </div>
+
+    <script>
+        // Interatividade suave
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+    </script>
+</body>
+</html>
